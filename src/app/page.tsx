@@ -531,7 +531,7 @@ export default function Home() {
                 MGRK Tour &amp; Travels
               </p>
               <p className="mt-1 text-sm text-muted-foreground">
-                Hotel booking &amp; group stays for events across India.
+                Hotel booking &amp; group stays for events across the world.
               </p>
             </div>
             <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
