@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MGRK Tour & Travels — landing page
 
-## Getting Started
+Single-page marketing site for a hotel-booking service that arranges group stays
+and venues for events (weddings, corporate offsites, conferences, pilgrimages,
+school trips, family reunions).
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router, Turbopack) + TypeScript
+- Tailwind CSS v4
+- shadcn/ui (current Base UI–based registry) — button, card, input, label,
+  textarea, select, accordion, badge, separator, sheet
+- lucide-react icons
+
+## Run
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+npm run build && npm start
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Layout
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app/page.tsx` — all page sections (hero, stats, event types, why-us,
+  destinations, process, testimonials, FAQ, enquiry, footer) with their content
+  held in arrays at the top of the file.
+- `src/components/site/site-header.tsx` — sticky header; `Sheet` drawer nav below `md`.
+- `src/components/site/enquiry-form.tsx` — the lead form, used twice (hero and
+  the contact section) with unique field ids per instance.
+- `src/app/globals.css` — brand tokens (teal primary, gold accent) appended
+  after the shadcn defaults, for light and dark.
 
-## Learn More
+## Enquiry email
 
-To learn more about Next.js, take a look at the following resources:
+The form posts to `src/app/api/enquiry/route.ts`, which emails the enquiry to
+**mgrktravels@gmail.com** over SMTP via nodemailer.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Copy `.env.example` to `.env.local`.
+2. Generate a Gmail **App Password** (Google Account → Security → 2-Step
+   Verification → App passwords) for mgrktravels@gmail.com and put it in
+   `SMTP_PASS`. The normal account password will not work.
+3. Restart the dev server.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`.env.local` is git-ignored — never commit the app password. On Vercel or any
+other host, set the same four `SMTP_*` variables (plus `ENQUIRY_TO`) as
+environment variables.
 
-## Deploy on Vercel
+Without those variables the route returns a 503 and the form shows "Email is not
+configured on the server yet. Please call us instead." — tested, along with the
+success path and SMTP failure path, against a local SMTP listener.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+If Gmail SMTP ever gets throttled, swap the transport for Resend/Postmark/SES —
+only `createTransport` in the route changes.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Notes
+
+- Contact details are real: **+91 94158 81040** and **mgrktravels@gmail.com**.
+- Copy is written for a newly launched business: no invented years in business,
+  event counts, partner-hotel counts or customer testimonials. The stats strip
+  states service promises (24-hour quotes, no booking fee) rather than a track
+  record. Keep it that way until there are real numbers and real reviews.
